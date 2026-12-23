@@ -494,7 +494,8 @@ html.js-motion [data-reveal].is-in {
 	}
 
 	.chip {
-		padding-block: 0.65rem;
+		min-height: 2.75rem;
+		padding-block: 0.75rem;
 	}
 }
 
