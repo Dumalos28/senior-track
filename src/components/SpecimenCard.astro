@@ -1,0 +1,25 @@
+---
+import type { TrackCode } from '../data/types';
+
+interface Props {
+	code: TrackCode;
+}
+
+const { code } = Astro.props;
+const full = code.lines.join('\n');
+---
+
+<figure class="specimen-card relative m-0 border border-ink bg-ink text-paper shadow-[9px_9px_0_0_var(--color-signal)]">
+	<figcaption class="flex items-center justify-between gap-3 border-b border-paper/15 px-4 py-2.5 sm:px-5">
+		<span class="label text-paper/60">{code.label}</span>
+		<span class="flex gap-1.5" aria-hidden="true">
+			<span class="h-2 w-2 bg-signal"></span>
+			<span class="h-2 w-2 bg-paper/25"></span>
+			<span class="h-2 w-2 bg-paper/25"></span>
+		</span>
+	</figcaption>
+	<pre
+		class="specimen-pre m-0 overflow-x-auto whitespace-pre-wrap break-words px-4 py-4 font-mono text-[0.76rem] leading-[1.75] text-paper/90 sm:px-5 sm:py-5 sm:text-[0.82rem]"
+		style={`--lines: ${code.lines.length}`}
+		aria-label={`Code sample: ${code.lines.join(' ')}`}><code aria-hidden="true" data-typewriter={full}>{full}</code><span class="type-cursor" aria-hidden="true"></span></pre>
+</figure>

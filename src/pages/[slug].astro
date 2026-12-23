@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import TrackView from '../components/TrackView.astro';
+import { tracks, neighbours, type Track } from '../data/tracks';
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+	return tracks
+		.filter((track) => track.slug !== 'html')
+		.map((track) => ({
+			params: { slug: track.slug },
+			props: { track },
+		}));
+}
+
+interface Props {
+	track: Track;
+}
+
+const { track } = Astro.props;
+const { prev, next } = neighbours(track.slug);
+---
+
+<Base title={`${track.name} — The Senior Track`} description={`${track.name}: ${track.lede}`}>
+	<TrackView track={track} prev={prev} next={next} />
+</Base>

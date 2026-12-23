@@ -1,0 +1,30 @@
+---
+interface Props {
+	slug: string;
+	name: string;
+}
+
+const { slug, name } = Astro.props;
+---
+
+<button
+	type="button"
+	class="progress-toggle inline-flex items-center gap-3 border border-ink bg-paper px-4 py-3 text-left"
+	data-track-toggle={slug}
+	data-track-name={name}
+	aria-pressed="false"
+	aria-label={`Mark ${name} as started`}
+>
+	<span
+		class="progress-box flex h-6 w-6 shrink-0 items-center justify-center border border-ink"
+		aria-hidden="true"
+	>
+		<svg width="12" height="10" viewBox="0 0 12 10" fill="none">
+			<path d="M1 5.2 4.2 8.4 11 1.4" stroke="currentColor" stroke-width="2"></path>
+		</svg>
+	</span>
+	<span class="flex flex-col">
+		<span class="label text-ink-3">Your progress</span>
+		<span class="text-[0.92rem] font-medium leading-snug" data-progress-label>Mark {name} as started</span>
+	</span>
+</button>

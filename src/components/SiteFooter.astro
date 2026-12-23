@@ -1,0 +1,52 @@
+---
+import { href } from '../lib/url';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-ink sm:mt-32">
+	<div class="shell py-10">
+		<div class="grid gap-9 md:grid-cols-12" data-reveal>
+			<div class="md:col-span-5">
+				<p class="label text-ink-3">The rule</p>
+				<p class="mt-3 max-w-[30ch] font-display text-[clamp(1.6rem,3.2vw,2.35rem)] leading-[1.08] tracking-[-0.01em]">
+					Don’t count tutorials. Count things built, deployed and explained.
+				</p>
+			</div>
+
+			<div class="md:col-span-3 md:col-start-7">
+				<p class="label text-ink-3">Index</p>
+				<ul class="mt-3 text-[0.95rem]">
+					<li><a class="ulink inline-block py-1.5" href={href('')}>HTML — start here</a></li>
+					<li><a class="ulink inline-block py-1.5" href={href('method')}>The method</a></li>
+					<li><a class="ulink inline-block py-1.5" href={href('laravel')}>Laravel</a></li>
+					<li><a class="ulink inline-block py-1.5" href={href('career')}>Jobs &amp; OJT</a></li>
+				</ul>
+			</div>
+
+			<div class="md:col-span-3">
+				<p class="label text-ink-3">Elsewhere</p>
+				<ul class="mt-3 text-[0.95rem]">
+					<li>
+						<a class="group inline-flex items-baseline gap-1.5 py-1.5" href={site.github} target="_blank" rel="noopener">
+							<span class="ulink">@{site.authorHandle} on GitHub</span>
+							<span class="arrow-move text-xs text-ink-3" aria-hidden="true">↗</span>
+						</a>
+					</li>
+					<li>
+						<a class="group inline-flex items-baseline gap-1.5 py-1.5" href={site.repo} target="_blank" rel="noopener">
+							<span class="ulink">Source for this site</span>
+							<span class="arrow-move text-xs text-ink-3" aria-hidden="true">↗</span>
+						</a>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="mt-10 flex flex-col gap-2 border-t border-rule pt-5 text-ink-3 sm:flex-row sm:items-center sm:justify-between">
+			<p class="label">© {year} {site.name} · kept by {site.author}</p>
+			<p class="label">Set in Instrument Serif &amp; Instrument Sans · no trackers</p>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,8 @@
+---
+// Friendly alias: /html → the root (Track 01 lives at /).
+import { href } from '../lib/url';
+
+export const prerender = true;
+
+return Astro.redirect(href(''), 301);
+---

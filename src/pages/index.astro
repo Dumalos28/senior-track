@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import TrackView from '../components/TrackView.astro';
+import { trackBySlug, neighbours } from '../data/tracks';
+
+// No homepage: the site opens directly on Track 01 — HTML.
+export const prerender = true;
+
+const track = trackBySlug('html');
+const { prev, next } = neighbours('html');
+---
+
+<Base title={`${track.name} — The Senior Track`} description={`${track.name}: ${track.lede}`}>
+	<TrackView track={track} prev={prev} next={next} />
+</Base>

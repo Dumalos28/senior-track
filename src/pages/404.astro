@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+import { tracks } from '../data/tracks';
+
+export const prerender = true;
+
+const pageHref = (slug: string) => href(slug === 'html' ? '' : slug);
+---
+
+<Base title="Lost — The Senior Track" description="That page does not exist. Pick a track and keep going.">
+	<section class="shell py-16 sm:py-24">
+		<p class="label flex items-center gap-3 text-ink-2">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			404 — wrong turn
+		</p>
+		<h1 class="mt-6 max-w-[16ch] font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.93] tracking-[-0.02em]">
+			Nothing here <em class="italic text-signal">but paper.</em>
+		</h1>
+		<p class="mt-6 max-w-[46ch] text-[1.05rem] leading-relaxed text-ink-2">
+			That address doesn’t exist. Pick a track below and keep going — the first one is HTML.
+		</p>
+
+		<ul class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+			{
+				tracks.map((track) => (
+					<li class="bg-paper">
+						<a href={pageHref(track.slug)} class="group flex h-full flex-col p-4 transition-colors duration-200 hover:bg-paper-2">
+							<span class="label text-ink-3">{track.num}</span>
+							<span class="mt-2 font-display text-[1.4rem] leading-none group-hover:text-signal">{track.name}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<a href={href('')} class="btn group mt-10">
+			Start at HTML
+			<span class="arrow-move" aria-hidden="true">→</span>
+		</a>
+	</section>
+</Base>

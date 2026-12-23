@@ -1,0 +1,279 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+import { tracks } from '../data/tracks';
+
+export const prerender = true;
+
+const rules = [
+	{
+		title: 'Start with the content, not the design.',
+		body: 'Write the words first — a heading, three sentences, five bullet points. Blank-mind syndrome comes from staring at an empty file trying to “design”.',
+	},
+	{
+		title: 'Docs first, videos second.',
+		body: 'Read the MDN, web.dev or official docs page, then type its example. Watch a video only when a topic needs a second voice. Never end a session without a file you built.',
+	},
+	{
+		title: 'Type every example by hand.',
+		body: 'Copy-paste skips the learning. Type it, then change one value and predict what happens before you refresh.',
+	},
+	{
+		title: 'Break it on purpose.',
+		body: 'Delete a line, rename a class, remove a closing tag. Seeing the failure teaches you what each piece does.',
+	},
+	{
+		title: 'Build without copying.',
+		body: 'Every week, rebuild one small thing from a blank file with the tab closed: a navbar, a card, a form. The struggle is the part that sticks.',
+	},
+	{
+		title: 'The 30-minute rule before AI.',
+		body: 'Spend thirty minutes with the docs, DevTools and the error message first. Then ask AI for a hint or an explanation — not final code.',
+	},
+	{
+		title: 'Never keep code you can’t explain.',
+		body: 'If you can’t explain a line out loud, delete it and rewrite it from understanding. That single habit keeps you out of the vibe-coder pile.',
+	},
+	{
+		title: 'Keep a debugging journal.',
+		body: 'One line per bug: what broke, what you tried, what fixed it. It becomes both your memory and your interview stories.',
+	},
+	{
+		title: 'Commit daily, push at least weekly.',
+		body: 'Git history is proof of habit. Small commits with real messages say more than a certificate.',
+	},
+	{
+		title: 'Explain it in five lines.',
+		body: 'Write a short note in your own words after every topic. If you can’t, you’ve only read it — you haven’t learned it yet.',
+	},
+];
+
+const week = [
+	{ day: 'Mon – Thu', plan: '15 min read one docs page → 45 min build or modify → 10 min notes. One topic per day.' },
+	{ day: 'Friday', plan: 'Rebuild this week’s topic from a blank file, no peeking. Fix what you can’t remember.' },
+	{ day: 'Saturday', plan: 'One small project piece that uses the week’s topic. Commit and push.' },
+	{ day: 'Sunday', plan: 'Five lines in your journal. Rest. Don’t “binge” a six-hour course.' },
+];
+
+const aiRules = [
+	'Use AI to explain an error, review your code or suggest test cases — never to write code you can’t explain.',
+	'Verify every API, version and package name against the official docs; AI confidently invents outdated things.',
+	'Keep one AI-free day a week (no autocomplete) so your hands and memory actually learn.',
+	'In interviews and on the job you own every line. “The AI wrote it” is not a defence.',
+];
+
+const seniors = [
+	{ title: 'HTTP & the web', body: 'Methods, status codes, headers, cookies, caching.', link: { href: href('node'), label: 'Node.js' } },
+	{ title: 'The browser', body: 'DOM, rendering, DevTools, performance basics.' },
+	{ title: 'Linux & the terminal', body: 'Files, permissions, processes, logs, SSH.', link: { href: href('deploy'), label: 'Linux & Deploy' } },
+	{ title: 'Data & SQL', body: 'Modelling, joins, constraints, indexes, transactions.', link: { href: href('sql'), label: 'SQL' } },
+	{ title: 'Security', body: 'Access control, injection, XSS, secrets, backups.', link: { href: href('security'), label: 'Security' } },
+	{ title: 'Debugging', body: 'Stack traces, breakpoints, logs, minimal reproductions.' },
+	{ title: 'Git workflows', body: 'Commits, branches, reviews, reverts, clean history.', link: { href: href('git'), label: 'Git' } },
+	{ title: 'Testing', body: 'Feature tests, unit tests, what to test and what not to.' },
+	{ title: 'Design & architecture', body: 'Separation of concerns, refactoring, when NOT to abstract.' },
+	{ title: 'Networking basics', body: 'DNS, TLS, proxies — why it works locally but not in production.' },
+	{ title: 'Communication', body: 'READMEs, PR descriptions, precise questions, explaining trade-offs.' },
+	{ title: 'AI with verification', body: 'A reviewer and sparring partner — never an excuse to skip understanding.' },
+];
+
+const pageHref = (slug: string) => href(slug === 'html' ? '' : slug);
+---
+
+<Base
+	title="The method — The Senior Track"
+	description="How to learn like a senior instead of a vibe coder: ten rules, AI guard rails, a weekly rhythm and the timeless topics every senior developer knows."
+>
+	<section class="shell pt-8 sm:pt-12">
+		<p class="label fade-up flex items-center gap-3 text-ink-2" style="--d: 20ms">
+			<span class="h-1.5 w-1.5 bg-signal" aria-hidden="true"></span>
+			The method — read this first
+		</p>
+
+		<div class="mt-6 grid gap-10 lg:grid-cols-12 lg:items-end">
+			<div class="lg:col-span-8">
+				<h1 class="font-display text-[clamp(2.8rem,7.6vw,6.4rem)] leading-[0.92] tracking-[-0.022em]">
+					<span class="line-mask">
+						<span class="line-inner">Learn like a</span>
+					</span>
+					<span class="line-mask">
+						<em class="line-inner italic text-signal" style="--d: 160ms">senior, not a vibe coder.</em>
+					</span>
+				</h1>
+				<p class="fade-up mt-7 max-w-[52ch] text-[1.1rem] leading-relaxed text-ink-2" style="--d: 330ms">
+					Sixteen tracks of short notes can’t replace practice — they exist to point you at the right sources and
+					the right habits. This page is the habits: how to study so that you can actually build, debug and explain
+					the thing without a chatbot holding your hand.
+				</p>
+				<div class="fade-up mt-8 flex flex-wrap items-center gap-x-7 gap-y-4" style="--d: 430ms">
+					<a href={href('')} class="btn group">
+						Start with HTML
+						<span class="arrow-move" aria-hidden="true">→</span>
+					</a>
+					<a href="#rules" class="ulink text-[0.95rem] text-ink-2">Read the ten rules</a>
+				</div>
+			</div>
+
+			<aside class="fade-up lg:col-span-4" style="--d: 380ms">
+				<div class="border border-ink bg-paper-2 p-6 shadow-[8px_8px_0_0_var(--color-ink)]">
+					<p class="label text-ink-3">How to use this site</p>
+					<ol class="mt-4 divide-y divide-rule border-t border-rule">
+						{
+							[
+								['01', 'Pick one track and read only its page. Ten minutes, not an hour.'],
+								['02', 'Open two or three sources and actually type the examples.'],
+								['03', 'Build the one thing in “Build to prove it”, push it, mark the track started.'],
+							].map(([num, text]) => (
+								<li class="grid grid-cols-[1.8rem_1fr] gap-3 py-3.5">
+									<span class="label pt-0.5 text-ink-3">{num}</span>
+									<span class="text-[0.92rem] leading-relaxed text-ink-2">{text}</span>
+								</li>
+							))
+						}
+					</ol>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<!-- 01 Rules -->
+	<section id="rules" class="shell mt-20 scroll-mt-24 sm:mt-28">
+		<header data-reveal>
+			<p class="label flex items-center gap-4 text-ink-3">
+				<span>01</span>
+				<span class="h-px flex-1 bg-current opacity-20" aria-hidden="true"></span>
+				<span>Ten rules</span>
+			</p>
+			<h2 class="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] tracking-[-0.015em]">
+				The rules that make learning <em class="italic text-signal">stick.</em>
+			</h2>
+		</header>
+
+		<div class="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-12">
+			<ol class="border-t border-ink lg:col-span-7" data-reveal-group>
+				{
+					rules.map((rule, i) => (
+						<li class="grid grid-cols-[2.2rem_1fr] gap-x-3 border-b border-rule py-5 sm:grid-cols-[2.8rem_1fr] sm:gap-x-5">
+							<span class="pt-1 font-mono text-[0.68rem] tracking-[0.08em] text-signal" aria-hidden="true">
+								{String(i + 1).padStart(2, '0')}
+							</span>
+							<div>
+								<h3 class="text-[1.05rem] font-semibold leading-snug">{rule.title}</h3>
+								<p class="mt-1.5 text-[0.96rem] leading-relaxed text-ink-2">{rule.body}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+
+			<aside class="space-y-8 lg:col-span-4 lg:col-start-9">
+				<div class="border border-ink bg-ink p-6 text-paper shadow-[8px_8px_0_0_var(--color-signal)]" data-reveal>
+					<p class="label text-ember">AI guard rails</p>
+					<h3 class="mt-3 font-display text-[1.9rem] leading-none">
+						Use AI like a <em class="italic">reviewer</em>, not an answer key.
+					</h3>
+					<ul class="mt-5 space-y-3.5 border-t border-paper/20 pt-4">
+						{
+							aiRules.map((rule) => (
+								<li class="flex gap-3 text-[0.92rem] leading-relaxed text-paper/85">
+									<span class="pt-0.5 font-mono text-xs text-ember" aria-hidden="true">
+										→
+									</span>
+									<span>{rule}</span>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+
+				<div class="border border-rule bg-paper-2 p-6" data-reveal>
+					<p class="label text-ink-3">A week at 60–90 min a day</p>
+					<dl class="mt-4 divide-y divide-rule border-t border-rule">
+						{
+							week.map((row) => (
+								<div class="grid grid-cols-[5.2rem_1fr] gap-3 py-3">
+									<dt class="label pt-0.5 text-ink-3">{row.day}</dt>
+									<dd class="text-[0.9rem] leading-relaxed text-ink-2">{row.plan}</dd>
+								</div>
+							))
+						}
+					</dl>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<!-- 02 What seniors learn -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="label flex items-center gap-4 text-ink-3">
+				<span>02</span>
+				<span class="h-px flex-1 bg-current opacity-20" aria-hidden="true"></span>
+				<span>Timeless</span>
+			</p>
+			<h2 class="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] tracking-[-0.015em]">
+				What senior developers <em class="italic text-signal">actually learn.</em>
+			</h2>
+			<p class="mt-5 max-w-[58ch] text-[1.02rem] leading-relaxed text-ink-2">
+				Frameworks come and go; these don’t. Every one of them is covered inside the tracks — use this as the map.
+			</p>
+		</header>
+
+		<ul class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
+			{
+				seniors.map((item, i) => (
+					<li class="flex min-h-[9.5rem] flex-col bg-paper p-5 sm:p-6">
+						<span class="label text-ink-3">
+							{String(i + 1).padStart(2, '0')}
+						</span>
+						<h3 class="mt-3 font-display text-[1.6rem] leading-none">{item.title}</h3>
+						<p class="mt-2 flex-1 text-[0.9rem] leading-relaxed text-ink-2">{item.body}</p>
+						{item.link && (
+							<a href={item.link.href} class="group mt-3 inline-flex items-baseline gap-2 text-[0.9rem]">
+								<span class="ulink">Go deeper: {item.link.label}</span>
+								<span class="arrow-move text-xs text-ink-3" aria-hidden="true">
+									↗
+								</span>
+							</a>
+						)}
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<!-- 03 All tracks -->
+	<section class="shell mt-20 sm:mt-28">
+		<header data-reveal>
+			<p class="label flex items-center gap-4 text-ink-3">
+				<span>03</span>
+				<span class="h-px flex-1 bg-current opacity-20" aria-hidden="true"></span>
+				<span>All {tracks.length} tracks</span>
+			</p>
+			<h2 class="mt-5 font-display text-[clamp(2.1rem,4.6vw,3.9rem)] leading-[0.98] tracking-[-0.015em]">
+				Pick one. <em class="italic text-signal">Start there.</em>
+			</h2>
+		</header>
+
+		<ol class="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4" data-reveal-group>
+			{
+				tracks.map((track) => (
+					<li class="bg-paper">
+						<a href={pageHref(track.slug)} class="group flex h-full flex-col p-5 transition-colors duration-200 hover:bg-paper-2">
+							<span class="label text-ink-3">{track.num}</span>
+							<span class="mt-3 font-display text-[1.65rem] leading-none transition-colors duration-200 group-hover:text-signal">
+								{track.name}
+							</span>
+							<span class="mt-2 flex items-center justify-between gap-3 text-[0.88rem] leading-snug text-ink-2">
+								{track.kicker}
+								<span class="arrow-move font-mono text-xs text-ink-3" aria-hidden="true">
+									→
+								</span>
+							</span>
+						</a>
+					</li>
+				))
+			}
+		</ol>
+	</section>
+</Base>

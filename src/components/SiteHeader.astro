@@ -1,0 +1,32 @@
+---
+import { href } from '../lib/url';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isMethod = path.includes('/method');
+---
+
+<header class="site-header sticky top-0 z-50 border-b border-rule/80 bg-paper/90 backdrop-blur-md">
+	<div class="shell flex items-center justify-between gap-3 py-3">
+		<a href={href('')} class="flex min-w-0 items-center gap-2.5" aria-label={`${site.name} — start at HTML`}>
+			<span
+				class="flex h-8 w-8 shrink-0 items-center justify-center bg-ink font-display text-[1.35rem] italic leading-none text-paper"
+				aria-hidden="true">S</span
+			>
+			<span class="flex min-w-0 items-baseline gap-2">
+				<span class="truncate font-display text-[1.3rem] leading-none tracking-[-0.01em] sm:text-[1.4rem]">
+					<span class="hidden sm:inline">The </span>Senior Track
+				</span>
+				<span class="label hidden text-ink-3 xl:inline">Field notes for people who build</span>
+			</span>
+		</a>
+
+		<nav aria-label="Primary" class="flex shrink-0 items-center gap-1 sm:gap-2">
+			<a href={href('method')} class="navlink" aria-current={isMethod ? 'page' : undefined}>Method</a>
+			<a href={site.github} class="navlink" target="_blank" rel="noopener">
+				GitHub
+				<span class="arrow-move text-xs" aria-hidden="true">↗</span>
+			</a>
+		</nav>
+	</div>
+</header>
